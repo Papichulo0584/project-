@@ -1,6 +1,4 @@
-
-
- import 'package:first_aid_app/controllers/first_aid_controller.dart';
+import 'package:first_aid_app/controllers/first_aid_controller.dart';
 import 'package:first_aid_app/models/injury.dart';
 import 'package:first_aid_app/widgets/emergency_button.dart';
 import 'package:flutter/material.dart';
@@ -46,10 +44,7 @@ class _InjuryCard extends StatelessWidget {
   final Injury injury;
   final VoidCallback onTap;
 
-  const _InjuryCard({
-    required this.injury,
-    required this.onTap,
-  });
+  const _InjuryCard({required this.injury, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -70,11 +65,7 @@ class _InjuryCard extends StatelessWidget {
                   color: Color(0xFF4FC3F7).withOpacity(0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: Icon(
-                  injury.icon,
-                  size: 24,
-                  color: Color(0xFF4FC3F7),
-                ),
+                child: Icon(injury.icon, size: 24, color: Color(0xFF4FC3F7)),
               ),
               SizedBox(width: 16),
               Expanded(
@@ -92,21 +83,14 @@ class _InjuryCard extends StatelessWidget {
                     SizedBox(height: 4),
                     Text(
                       injury.description,
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.grey[600],
-                      ),
+                      style: TextStyle(fontSize: 14, color: Colors.grey[600]),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
                   ],
                 ),
               ),
-              Icon(
-                Icons.arrow_forward_ios,
-                color: Colors.grey[400],
-                size: 16,
-              ),
+              Icon(Icons.arrow_forward_ios, color: Colors.grey[400], size: 16),
             ],
           ),
         ),

@@ -1,15 +1,14 @@
 // main.dart
 import 'package:first_aid_app/screens/categories_page.dart';
 import 'package:first_aid_app/screens/detailed_first_aid_page.dart';
+import 'package:first_aid_app/screens/doc_google_page.dart';
 import 'package:first_aid_app/screens/home_page.dart';
 import 'package:first_aid_app/screens/major_injuries_page.dart';
 import 'package:first_aid_app/screens/minor_injuries_page.dart';
 import 'package:first_aid_app/screens/splash_screen.dart';
+import 'package:first_aid_app/widgets/app_wrapper.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:url_launcher/url_launcher.dart';
-import 'dart:convert';
-import 'dart:async';
 
 void main() {
   runApp(FirstAidApp());
@@ -50,11 +49,12 @@ class FirstAidApp extends StatelessWidget {
       home: SplashScreen(),
       getPages: [
         GetPage(name: '/', page: () => SplashScreen()),
-        GetPage(name: '/home', page: () => HomePage()),
+        GetPage(name: '/home', page: () => AppWrapper(child: HomePage())),
         GetPage(name: '/categories', page: () => CategoriesPage()),
         GetPage(name: '/major', page: () => MajorInjuriesPage()),
         GetPage(name: '/minor', page: () => MinorInjuriesPage()),
         GetPage(name: '/detail', page: () => DetailedFirstAidPage()),
+        GetPage(name: '/doc', page: () => WebViewApp()),
       ],
     );
   }

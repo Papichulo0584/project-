@@ -1,4 +1,6 @@
 import 'package:first_aid_app/controllers/first_aid_controller.dart';
+import 'package:first_aid_app/data/asma.dart';
+import 'package:first_aid_app/models/injury.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -26,138 +28,141 @@ class DetailedFirstAidPage extends StatelessWidget {
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Header Card
-            Card(
-              elevation: 4,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              child: Padding(
-                padding: EdgeInsets.all(20),
-                child: Row(
-                  children: [
-                    Container(
-                      padding: EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: Color(0xFF4FC3F7).withOpacity(0.1),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Icon(
-                        injury.icon,
-                        size: 32,
-                        color: Color(0xFF4FC3F7),
-                      ),
-                    ),
-                    SizedBox(width: 16),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            injury.name,
-                            style: TextStyle(
-                              fontSize: 24,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.grey[800],
-                            ),
-                          ),
-                          SizedBox(height: 8),
-                          Text(
-                            injury.description,
-                            style: TextStyle(
-                              fontSize: 16,
-                              color: Colors.grey[600],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+        child: SizedBox(height: 700, child: AsthmaAttackList()),
 
-            SizedBox(height: 20),
+        // child: Column(
+        //   crossAxisAlignment: CrossAxisAlignment.start,
+        //   children: [
+        //     // SizedBox(height: 200, child: AsthmaAttackList()),
 
-            // Symptoms Section
-            _SectionCard(
-              title: 'Symptoms',
-              icon: Icons.info_outline,
-              color: Color(0xFF4FC3F7),
-              children: injury.symptoms.map<Widget>((symptom) =>
-                _BulletPoint(text: symptom)
-              ).toList(),
-            ),
+        //     // // Header Card
+        //     // Card(
+        //     //   elevation: 4,
+        //     //   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        //     //   child: Padding(
+        //     //     padding: EdgeInsets.all(20),
+        //     //     child: Row(
+        //     //       children: [
+        //     //         Container(
+        //     //           padding: EdgeInsets.all(16),
+        //     //           decoration: BoxDecoration(
+        //     //             color: Color(0xFF4FC3F7).withOpacity(0.1),
+        //     //             borderRadius: BorderRadius.circular(12),
+        //     //           ),
+        //     //           child: Icon(
+        //     //             injury.icon,
+        //     //             size: 32,
+        //     //             color: Color(0xFF4FC3F7),
+        //     //           ),
+        //     //         ),
+        //     //         SizedBox(width: 16),
+        //     //         Expanded(
+        //     //           child: Column(
+        //     //             crossAxisAlignment: CrossAxisAlignment.start,
+        //     //             children: [
+        //     //               Text(
+        //     //                 injury.name,
+        //     //                 style: TextStyle(
+        //     //                   fontSize: 24,
+        //     //                   fontWeight: FontWeight.bold,
+        //     //                   color: Colors.grey[800],
+        //     //                 ),
+        //     //               ),
+        //     //               SizedBox(height: 8),
+        //     //               Text(
+        //     //                 injury.description,
+        //     //                 style: TextStyle(
+        //     //                   fontSize: 16,
+        //     //                   color: Colors.grey[600],
+        //     //                 ),
+        //     //               ),
+        //     //             ],
+        //     //           ),
+        //     //         ),
+        //     //       ],
+        //     //     ),
+        //     //   ),
+        //     // ),
 
-            SizedBox(height: 16),
+        //     // SizedBox(height: 20),
 
-            // First Aid Steps Section
-            _SectionCard(
-              title: 'First Aid Steps',
-              icon: Icons.medical_services,
-              color: Color(0xFF26A69A),
-              children: injury.firstAidSteps.asMap().entries.map<Widget>((entry) =>
-                _NumberedStep(
-                  number: entry.key + 1,
-                  text: entry.value,
-                )
-              ).toList(),
-            ),
+        //     // // Symptoms Section
+        //     // _SectionCard(
+        //     //   title: 'Symptoms',
+        //     //   icon: Icons.info_outline,
+        //     //   color: Color(0xFF4FC3F7),
+        //     //   children: injury.symptoms.map<Widget>((symptom) =>
+        //     //     _BulletPoint(text: symptom)
+        //     //   ).toList(),
+        //     // ),
 
-            // Warnings Section
-            if (injury.warnings != null && injury.warnings!.isNotEmpty) ...[
-              SizedBox(height: 16),
-              Card(
-                elevation: 4,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                child: Container(
-                  padding: EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: Color(0xFFD32F2F).withOpacity(0.1),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Icon(
-                        Icons.warning,
-                        color: Color(0xFFD32F2F),
-                        size: 24,
-                      ),
-                      SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Important Warning',
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                                color: Color(0xFFD32F2F),
-                              ),
-                            ),
-                            SizedBox(height: 8),
-                            Text(
-                              injury.warnings!,
-                              style: TextStyle(
-                                fontSize: 14,
-                                color: Colors.grey[800],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
+        //     // SizedBox(height: 16),
 
-            SizedBox(height: 100), // Space for FAB
-          ],
-        ),
+        //     // // First Aid Steps Section
+        //     // _SectionCard(
+        //     //   title: 'First Aid Steps',
+        //     //   icon: Icons.medical_services,
+        //     //   color: Color(0xFF26A69A),
+        //     //   children: injury.firstAidSteps.asMap().entries.map<Widget>((entry) =>
+        //     //     _NumberedStep(
+        //     //       number: entry.key + 1,
+        //     //       text: entry.value,
+        //     //     )
+        //     //   ).toList(),
+        //     // ),
+
+        //     // // Warnings Section
+        //     // if (injury.warnings != null && injury.warnings!.isNotEmpty) ...[
+        //     //   SizedBox(height: 16),
+        //     //   Card(
+        //     //     elevation: 4,
+        //     //     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        //     //     child: Container(
+        //     //       padding: EdgeInsets.all(16),
+        //     //       decoration: BoxDecoration(
+        //     //         color: Color(0xFFD32F2F).withOpacity(0.1),
+        //     //         borderRadius: BorderRadius.circular(12),
+        //     //       ),
+        //     //       child: Row(
+        //     //         crossAxisAlignment: CrossAxisAlignment.start,
+        //     //         children: [
+        //     //           Icon(
+        //     //             Icons.warning,
+        //     //             color: Color(0xFFD32F2F),
+        //     //             size: 24,
+        //     //           ),
+        //     //           SizedBox(width: 12),
+        //     //           Expanded(
+        //     //             child: Column(
+        //     //               crossAxisAlignment: CrossAxisAlignment.start,
+        //     //               children: [
+        //     //                 Text(
+        //     //                   'Important Warning',
+        //     //                   style: TextStyle(
+        //     //                     fontSize: 16,
+        //     //                     fontWeight: FontWeight.bold,
+        //     //                     color: Color(0xFFD32F2F),
+        //     //                   ),
+        //     //                 ),
+        //     //                 SizedBox(height: 8),
+        //     //                 Text(
+        //     //                   injury.warnings!,
+        //     //                   style: TextStyle(
+        //     //                     fontSize: 14,
+        //     //                     color: Colors.grey[800],
+        //     //                   ),
+        //     //                 ),
+        //     //               ],
+        //     //             ),
+        //     //           ),
+        //     //         ],
+        //     //       ),
+        //     //     ),
+        //     //   ),
+        //     // ],
+        //     SizedBox(height: 100), // Space for FAB
+        //   ],
+        // ),
       ),
       floatingActionButton: EmergencyButton(),
     );
@@ -207,10 +212,7 @@ class _NumberedStep extends StatelessWidget {
   final int number;
   final String text;
 
-  const _NumberedStep({
-    required this.number,
-    required this.text,
-  });
+  const _NumberedStep({required this.number, required this.text});
 
   @override
   Widget build(BuildContext context) {
@@ -280,11 +282,7 @@ class _SectionCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(
-                  icon,
-                  color: color,
-                  size: 24,
-                ),
+                Icon(icon, color: color, size: 24),
                 SizedBox(width: 8),
                 Text(
                   title,
@@ -314,10 +312,99 @@ class EmergencyButton extends StatelessWidget {
       child: Icon(Icons.call, color: Colors.white),
       onPressed: () {
         // Implement emergency call logic here
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Emergency call initiated!')),
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Emergency call initiated!')));
+      },
+    );
+  }
+}
+
+class AsthmaAttackList extends StatelessWidget {
+  const AsthmaAttackList({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      itemCount: asthmaAttackData.length,
+      itemBuilder: (context, index) {
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
+          child: InjuryCard(injury: asthmaAttackData[index]),
         );
       },
+    );
+  }
+}
+
+class InjuryCard extends StatelessWidget {
+  final InjuryMain injury;
+
+  const InjuryCard({super.key, required this.injury});
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      elevation: 4,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      child: Padding(
+        padding: EdgeInsets.all(20),
+        child: Column(
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  injury.step,
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.grey[800],
+                  ),
+                ),
+                SizedBox(height: 8),
+                Text(
+                  injury.action,
+                  style: TextStyle(fontSize: 16, color: Colors.grey[600]),
+                ),
+                SizedBox(height: 8),
+                Text(
+                  'Reason: ${injury.reason}',
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: Colors.grey[600],
+                    fontStyle: FontStyle.italic,
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: 16),
+            Container(
+              padding: EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Color(0xFF4FC3F7).withOpacity(0.1),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: injury.image != null
+                  ? Image.network(
+                      injury.image!,
+                      width: 32,
+                      height: 32,
+                      errorBuilder: (context, error, stackTrace) => Icon(
+                        Icons.image_not_supported,
+                        size: 32,
+                        color: Color(0xFF4FC3F7),
+                      ),
+                    )
+                  : Icon(
+                      Icons.image_not_supported,
+                      size: 32,
+                      color: Color(0xFF4FC3F7),
+                    ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
