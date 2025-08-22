@@ -45,7 +45,7 @@ class MajorInjuriesPage extends StatelessWidget {
 }
 
 class _InjuryCard extends StatelessWidget {
-  final Injury injury;
+  final FirstAidCategory injury;
   final VoidCallback onTap;
 
   const _InjuryCard({
@@ -73,7 +73,7 @@ class _InjuryCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Icon(
-                  injury.icon,
+                  Icons.favorite,
                   size: 24,
                   color: Color(0xFF4FC3F7),
                 ),
@@ -84,7 +84,7 @@ class _InjuryCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      injury.name,
+                      injury.title,
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -92,15 +92,15 @@ class _InjuryCard extends StatelessWidget {
                       ),
                     ),
                     SizedBox(height: 4),
-                    Text(
-                      injury.description,
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.grey[600],
-                      ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
+                    // Text(
+                    //   injury.description,
+                    //   style: TextStyle(
+                    //     fontSize: 14,
+                    //     color: Colors.grey[600],
+                    //   ),
+                    //   maxLines: 2,
+                    //   overflow: TextOverflow.ellipsis,
+                    // ),
                   ],
                 ),
               ),

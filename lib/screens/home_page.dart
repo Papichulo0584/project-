@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:first_aid_app/controllers/first_aid_controller.dart';
+import 'package:first_aid_app/screens/first_aid_principle.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -11,7 +12,7 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final FirstAidController controller = Get.put(FirstAidController());
-    final injury = controller.firstAidPrinciples;
+    final principles = controller.firstAidPrinciples;
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
@@ -45,8 +46,14 @@ class HomePage extends StatelessWidget {
                 SizedBox(height: 60),
                 ElevatedButton.icon(
                   onPressed: () {
-                    controller.selectInjury(injury);
-                    Get.toNamed('/doc');
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => FirstAidPrinciplesList(
+                          principles: firstAidPrinciples,
+                        ),
+                      ),
+                    );
                   },
                   icon: Icon(Icons.healing, size: 28),
                   label: Text('General First Aid Principles'),

@@ -41,7 +41,7 @@ class MinorInjuriesPage extends StatelessWidget {
 }
 
 class _InjuryCard extends StatelessWidget {
-  final Injury injury;
+  final FirstAidCategory injury;
   final VoidCallback onTap;
 
   const _InjuryCard({required this.injury, required this.onTap});
@@ -65,7 +65,7 @@ class _InjuryCard extends StatelessWidget {
                   color: Color(0xFF4FC3F7).withOpacity(0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: Icon(injury.icon, size: 24, color: Color(0xFF4FC3F7)),
+                child: Icon( Icons.favorite, size: 24, color: Color(0xFF4FC3F7)),
               ),
               SizedBox(width: 16),
               Expanded(
@@ -73,7 +73,7 @@ class _InjuryCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      injury.name,
+                      injury.title,
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -81,12 +81,12 @@ class _InjuryCard extends StatelessWidget {
                       ),
                     ),
                     SizedBox(height: 4),
-                    Text(
-                      injury.description,
-                      style: TextStyle(fontSize: 14, color: Colors.grey[600]),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
+                    // Text(
+                    //   injury.description,
+                    //   style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+                    //   maxLines: 2,
+                    //   overflow: TextOverflow.ellipsis,
+                    // ),
                   ],
                 ),
               ),

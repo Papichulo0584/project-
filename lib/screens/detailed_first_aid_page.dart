@@ -1,5 +1,5 @@
 import 'package:first_aid_app/controllers/first_aid_controller.dart';
-import 'package:first_aid_app/data/asma.dart';
+import 'package:first_aid_app/data/minor.dart';
 import 'package:first_aid_app/models/injury.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -22,13 +22,13 @@ class DetailedFirstAidPage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(injury.name),
+        title: Text(injury.title),
         backgroundColor: Color(0xFF4FC3F7),
         foregroundColor: Colors.white,
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(16),
-        child: SizedBox(height: 700, child: AsthmaAttackList()),
+        child: SizedBox(height: 700, child: AsthmaAttackList(data: injury)),
 
         // child: Column(
         //   crossAxisAlignment: CrossAxisAlignment.start,
@@ -321,16 +321,17 @@ class EmergencyButton extends StatelessWidget {
 }
 
 class AsthmaAttackList extends StatelessWidget {
-  const AsthmaAttackList({super.key});
+  final FirstAidCategory data;
+  const AsthmaAttackList({super.key, required this.data});
 
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-      itemCount: asthmaAttackData.length,
+      itemCount: data.data.length,
       itemBuilder: (context, index) {
         return Padding(
           padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
-          child: InjuryCard(injury: asthmaAttackData[index]),
+          child: InjuryCard(injury: data.data[index]),
         );
       },
     );
@@ -359,41 +360,44 @@ class InjuryCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    color: Colors.grey[800],
+                    color: Colors.black,
                   ),
                 ),
                 SizedBox(height: 8),
                 Text(
                   injury.action,
-                  style: TextStyle(fontSize: 16, color: Colors.grey[600]),
+                  style: TextStyle(fontSize: 16, color: Colors.black),
                 ),
                 SizedBox(height: 8),
                 Text(
                   'Reason: ${injury.reason}',
                   style: TextStyle(
-                    fontSize: 14,
-                    color: Colors.grey[600],
+                    fontSize: 15,
+                    color: Colors.black,
                     fontStyle: FontStyle.italic,
                   ),
                 ),
               ],
             ),
-            SizedBox(height: 16),
+            SizedBox(height: 6),
             Container(
-              padding: EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Color(0xFF4FC3F7).withOpacity(0.1),
-                borderRadius: BorderRadius.circular(12),
-              ),
+              // padding: EdgeInsets.all(16),
+              // decoration: BoxDecoration(
+              //   color: Color(0xFF4FC3F7).withOpacity(0.1),
+              //   borderRadius: BorderRadius.circular(12),
+              // ),
               child: injury.image != null
-                  ? Image.network(
-                      injury.image!,
-                      width: 32,
-                      height: 32,
-                      errorBuilder: (context, error, stackTrace) => Icon(
-                        Icons.image_not_supported,
-                        size: 32,
-                        color: Color(0xFF4FC3F7),
+                  ? ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: Image.asset(
+                        injury.image!,
+                        width: double.infinity,
+                        height: 400,
+                        errorBuilder: (context, error, stackTrace) => Icon(
+                          Icons.image_not_supported,
+                          size: 32,
+                          color: Color(0xFF4FC3F7),
+                        ),
                       ),
                     )
                   : Icon(

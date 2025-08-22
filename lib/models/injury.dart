@@ -84,3 +84,15 @@ class InjuryMain {
   });
 }
 
+class FirstAidCategory {
+  final String id;
+  final String title;
+  final List<InjuryMain> data;
+
+  FirstAidCategory({
+    required this.id,
+    required this.title,
+    required this.data,
+  });
+}
+

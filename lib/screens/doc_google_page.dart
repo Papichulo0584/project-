@@ -92,7 +92,7 @@ class _WebViewAppState extends State<WebViewApp> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(injury.name)),
+      appBar: AppBar(title: Text(injury.title)),
       body: Stack(
         children: [
           if (pathPDF.isNotEmpty)
